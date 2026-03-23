@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Acme Brand Palette — synced with Business OS */
+@theme inline {
+  /* Primary — Acme Red */
+  --color-primary: #ff1a1a;
+  --color-primary-light: #ff4d4d;
+  --color-primary-dark: #cc0000;
+  --color-primary-50: #fff5f5;
+  --color-primary-100: #fde8e7;
+
+  /* Accent */
+  --color-accent: #e9855f;
+  --color-accent-light: #f0a882;
+  --color-accent-dark: #c66a3f;
+
+  /* Backgrounds — light dashboard context */
+  --color-bg-page: #f0f2f4;
+  --color-bg-dark: #050505;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f5f5f5;
+  --color-surface-dark: #1a1a1a;
+
+  /* Semantic */
+  --color-success: #00b050;
+  --color-warning: #f5a623;
+  --color-danger: #ff4444;
+  --color-info: #4a90d9;
+
+  /* Text — dark text on light backgrounds */
+  --color-text-primary: #111111;
+  --color-text-secondary: #555555;
+  --color-text-muted: #999999;
+  --color-text-inverse: #ffffff;
+
+  /* Borders */
+  --color-border: #eeeeee;
+  --color-border-light: #f5f5f5;
+
+  /* Font families */
+  --font-display: var(--nf-jakarta, "Plus Jakarta Sans"), sans-serif;
+  --font-body: var(--nf-jakarta, "Plus Jakarta Sans"), sans-serif;
+  --font-mono: var(--nf-mono, "DM Mono"), monospace;
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}

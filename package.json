@@ -1,0 +1,20 @@
+{
+  "name": "anima",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:health": "pnpm --filter health-os dev",
+    "build:health": "pnpm --filter health-os build"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "turbo": "^2.8.19"
+  }
+}
