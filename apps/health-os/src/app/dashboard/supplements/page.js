@@ -7,6 +7,8 @@ import {
   RiCapsuleLine, RiAddLine, RiCloseLine, RiLoader4Line,
   RiCheckLine, RiTimeLine, RiShieldLine, RiPriceTag3Line,
 } from "react-icons/ri";
+import ModuleLayout from "@/components/ModuleLayout";
+import { healthSubpages } from "@/config/subpages";
 
 const INTAKE_TIMES = [
   { value: "morning", label: "Morning", color: "#f59e0b" },
@@ -131,13 +133,11 @@ export default function SupplementsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Supplement Tracker</h1>
-          <p className="text-[#555] mt-1">Manage your supplement stack</p>
-        </div>
+    <ModuleLayout
+      title="Supplement Tracker"
+      callout="Plan and manage your supplements. Track daily intake and get reminders for expiry dates."
+      subpages={healthSubpages}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl transition-all"
@@ -146,8 +146,9 @@ export default function SupplementsPage() {
           <RiAddLine className="text-lg" />
           Add Supplement
         </button>
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {activeSupplements.length > 0 ? (
         <>
           {/* Today's Progress */}
@@ -393,5 +394,6 @@ export default function SupplementsPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

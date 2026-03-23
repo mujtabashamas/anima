@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { productivitySubpages } from "@/config/subpages";
 import {
   RiCheckboxLine, RiCheckboxCircleLine, RiAlertLine, RiFolderLine,
   RiFlagLine, RiBookOpenLine, RiArrowRightLine, RiCalendarLine,
@@ -73,13 +75,12 @@ export default function ProductivityPage() {
   );
 
   return (
+    <ModuleLayout
+      title="Productivity"
+      callout="Your productivity command center. Track tasks, projects, goals, and learning progress all in one place."
+      subpages={productivitySubpages}
+    >
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-[#111]">Productivity</h1>
-        <p className="text-[#555] mt-1">Your productivity snapshot</p>
-      </div>
-
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {kpis.map((kpi) => (
@@ -155,5 +156,6 @@ export default function ProductivityPage() {
         ))}
       </div>
     </div>
+    </ModuleLayout>
   );
 }

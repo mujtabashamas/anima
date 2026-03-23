@@ -7,6 +7,8 @@ import {
   RiRunLine, RiAddLine, RiCloseLine, RiLoader4Line,
   RiFireLine, RiTimeLine, RiCalendarLine, RiFlashlightLine,
 } from "react-icons/ri";
+import ModuleLayout from "@/components/ModuleLayout";
+import { healthSubpages } from "@/config/subpages";
 
 const WEEK_DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -129,13 +131,14 @@ export default function TrainingPage() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Workout Tracker</h1>
-          <p className="text-[#555] mt-1">Track workouts and progress</p>
-        </div>
+    <ModuleLayout
+      title="Workout Tracker"
+      callout="Log workouts, track progress, and plan your weekly training schedule."
+      subpages={healthSubpages}
+      views={["Workout Logs", "Weekly Plan"]}
+      activeView={activeView === "logs" ? "Workout Logs" : "Weekly Plan"}
+      onViewChange={(v) => setActiveView(v === "Workout Logs" ? "logs" : "plan")}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl transition-all"
@@ -144,8 +147,9 @@ export default function TrainingPage() {
           <RiAddLine className="text-lg" />
           Log Workout
         </button>
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {/* Week Summary KPIs */}
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-white border border-[#eee] rounded-2xl p-5 hover:shadow-md transition-all">
@@ -178,28 +182,6 @@ export default function TrainingPage() {
           <p className="text-2xl font-bold text-[#111]">{weekSummary.totalCalories}<span className="text-sm font-normal text-[#999] ml-1">kcal</span></p>
           <p className="text-xs text-[#999] mt-0.5">this week</p>
         </div>
-      </div>
-
-      {/* View Toggle */}
-      <div className="flex gap-2">
-        <button
-          onClick={() => setActiveView("logs")}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
-            activeView === "logs" ? "text-white" : "text-[#555] bg-white border border-[#eee]"
-          }`}
-          style={activeView === "logs" ? { backgroundColor: "#ff1a1a" } : {}}
-        >
-          Workout Logs
-        </button>
-        <button
-          onClick={() => setActiveView("plan")}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
-            activeView === "plan" ? "text-white" : "text-[#555] bg-white border border-[#eee]"
-          }`}
-          style={activeView === "plan" ? { backgroundColor: "#ff1a1a" } : {}}
-        >
-          Weekly Plan
-        </button>
       </div>
 
       {activeView === "logs" && (
@@ -415,5 +397,6 @@ export default function TrainingPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

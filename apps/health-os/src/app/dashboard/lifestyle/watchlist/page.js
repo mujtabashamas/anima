@@ -3,6 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { lifestyleSubpages } from "@/config/subpages";
 import {
   RiFilmLine,
   RiAddLine,
@@ -153,14 +155,11 @@ export default function WatchlistPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Watchlist</h1>
-          <p className="mt-1 text-sm text-[#555]">
-            Track movies and TV shows to watch
-          </p>
-        </div>
+    <ModuleLayout
+      title="Watchlist"
+      callout="Track movies and TV shows you want to watch, are watching, or have watched. Rate and review."
+      subpages={lifestyleSubpages}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white transition-colors"
@@ -169,8 +168,8 @@ export default function WatchlistPage() {
           <RiAddLine className="h-4 w-4" />
           Add Title
         </button>
-      </div>
-
+      }
+    >
       {/* Filter Tabs */}
       <div className="flex flex-wrap gap-2">
         {STATUS_TABS.map((tab) => (
@@ -440,6 +439,6 @@ export default function WatchlistPage() {
           </div>
         </div>
       )}
-    </div>
+    </ModuleLayout>
   );
 }

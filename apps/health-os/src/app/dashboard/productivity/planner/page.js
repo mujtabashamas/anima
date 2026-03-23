@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { productivitySubpages } from "@/config/subpages";
 import {
   RiCalendarLine, RiAddLine, RiCloseLine, RiArrowLeftSLine,
   RiArrowRightSLine,
@@ -43,7 +45,7 @@ export default function PlannerPage() {
   const { user, fetchUser } = useAuthStore();
   const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [view, setView] = useState("weekly");
+  const [view, setView] = useState("Weekly");
   const [weekStart, setWeekStart] = useState(getMonday(new Date()));
   const [calMonth, setCalMonth] = useState(new Date().getMonth());
   const [calYear, setCalYear] = useState(new Date().getFullYear());
@@ -113,25 +115,23 @@ export default function PlannerPage() {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Planner</h1>
-          <p className="text-[#555] mt-1">Weekly and monthly planning</p>
-        </div>
+    <ModuleLayout
+      title="Planner"
+      callout="Plan your week in advance. Add events and priorities for each day to keep your schedule organized."
+      subpages={productivitySubpages}
+      views={["Weekly", "Monthly"]}
+      activeView={view}
+      onViewChange={setView}
+      actions={
         <button onClick={() => setShowAdd(true)} className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl" style={{ backgroundColor: "#ff1a1a" }}>
           <RiAddLine className="text-lg" /> Add Entry
         </button>
-      </div>
-
-      {/* View Toggle & Navigation */}
-      <div className="flex items-center justify-between">
-        <div className="flex gap-1 p-1 rounded-xl bg-[#f5f5f5]">
-          <button onClick={() => setView("weekly")} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${view === "weekly" ? "bg-white shadow-sm text-[#111]" : "text-[#777]"}`}>Weekly</button>
-          <button onClick={() => setView("monthly")} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${view === "monthly" ? "bg-white shadow-sm text-[#111]" : "text-[#777]"}`}>Monthly</button>
-        </div>
-        {view === "weekly" ? (
+      }
+    >
+    <div className="space-y-6">
+      {/* Navigation */}
+      <div className="flex items-center justify-end">
+        {view === "Weekly" ? (
           <div className="flex items-center gap-2">
             <button onClick={goToday} className="px-3 py-1.5 text-xs font-semibold text-[#ff1a1a] border border-[#ff1a1a] rounded-lg hover:bg-red-50 transition">Today</button>
             <div className="flex items-center gap-1 bg-white border border-[#eee] rounded-xl px-1 py-1">
@@ -152,7 +152,7 @@ export default function PlannerPage() {
       </div>
 
       {/* Weekly View */}
-      {view === "weekly" && (
+      {view === "Weekly" && (
         <div className="grid grid-cols-7 gap-3">
           {weekDays.map((day, i) => {
             const dateStr = formatDate(day);
@@ -190,7 +190,7 @@ export default function PlannerPage() {
       )}
 
       {/* Monthly View */}
-      {view === "monthly" && (() => {
+      {view === "Monthly" && (() => {
         const daysInMonth = getDaysInMonth(calYear, calMonth);
         const firstDay = getFirstDayOfMonth(calYear, calMonth);
         const cells = [];
@@ -299,5 +299,6 @@ export default function PlannerPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

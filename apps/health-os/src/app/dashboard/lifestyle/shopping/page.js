@@ -3,6 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { lifestyleSubpages } from "@/config/subpages";
 import {
   RiShoppingCartLine,
   RiAddLine,
@@ -126,14 +128,11 @@ export default function ShoppingPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Shopping List</h1>
-          <p className="mt-1 text-sm text-[#555]">
-            Track pantry and home supplies stock
-          </p>
-        </div>
+    <ModuleLayout
+      title="Shopping List"
+      callout="Track pantry and home supplies stock. Items marked as out-of-stock automatically appear on your shopping list."
+      subpages={lifestyleSubpages}
+      actions={
         <button
           onClick={openModalForTab}
           className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white transition-colors"
@@ -142,8 +141,8 @@ export default function ShoppingPage() {
           <RiAddLine className="h-4 w-4" />
           Add Item
         </button>
-      </div>
-
+      }
+    >
       {/* Tabs */}
       <div className="flex gap-1 bg-[#f5f5f5] rounded-xl p-1">
         {["pantry", "supplies"].map((tab) => (
@@ -331,6 +330,6 @@ export default function ShoppingPage() {
           </div>
         </div>
       )}
-    </div>
+    </ModuleLayout>
   );
 }

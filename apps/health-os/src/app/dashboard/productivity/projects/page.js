@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { productivitySubpages } from "@/config/subpages";
 import {
   RiFolderLine, RiAddLine, RiCloseLine, RiTimeLine,
   RiCheckboxCircleLine,
@@ -76,18 +78,17 @@ export default function ProjectsPage() {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Projects</h1>
-          <p className="text-[#555] mt-1">Manage projects and track progress</p>
-        </div>
+    <ModuleLayout
+      title="Projects"
+      callout="Your central hub for managing projects. Progress updates automatically based on completed tasks linked from the To-Do List."
+      subpages={productivitySubpages}
+      actions={
         <button onClick={() => setShowAdd(true)} className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl" style={{ backgroundColor: "#ff1a1a" }}>
           <RiAddLine className="text-lg" /> Add Project
         </button>
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
@@ -226,5 +227,6 @@ export default function ProjectsPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

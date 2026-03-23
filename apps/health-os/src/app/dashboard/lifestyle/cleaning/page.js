@@ -3,6 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { lifestyleSubpages } from "@/config/subpages";
 import {
   RiHome4Line,
   RiAddLine,
@@ -118,14 +120,11 @@ export default function CleaningPage() {
   const totalToday = todayTasks.length;
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Cleaning Routine</h1>
-          <p className="mt-1 text-sm text-[#555]">
-            Daily and weekly cleaning checklists
-          </p>
-        </div>
+    <ModuleLayout
+      title="Cleaning Routine"
+      callout="Stay on top of daily and weekly cleaning tasks. Check off tasks as you complete them."
+      subpages={lifestyleSubpages}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white transition-colors"
@@ -134,8 +133,8 @@ export default function CleaningPage() {
           <RiAddLine className="h-4 w-4" />
           Add Task
         </button>
-      </div>
-
+      }
+    >
       {loading ? (
         <div className="flex items-center justify-center py-20">
           <RiLoader4Line className="h-6 w-6 animate-spin text-[#999]" />
@@ -333,6 +332,6 @@ export default function CleaningPage() {
           </div>
         </div>
       )}
-    </div>
+    </ModuleLayout>
   );
 }

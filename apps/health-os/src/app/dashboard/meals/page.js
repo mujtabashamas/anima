@@ -7,6 +7,8 @@ import {
   RiRestaurantLine, RiAddLine, RiCloseLine, RiLoader4Line,
   RiFireLine, RiTimeLine, RiLeafLine,
 } from "react-icons/ri";
+import ModuleLayout from "@/components/ModuleLayout";
+import { healthSubpages } from "@/config/subpages";
 
 const MEAL_TYPES = [
   { value: "breakfast", label: "Breakfast", color: "#f59e0b" },
@@ -120,13 +122,14 @@ export default function MealsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Meal Planner</h1>
-          <p className="text-[#555] mt-1">Plan your meals and track nutrition</p>
-        </div>
+    <ModuleLayout
+      title="Meal Planner"
+      callout="Plan and organize your weekly meals. Add recipes with macros, then assign them to days of the week."
+      subpages={healthSubpages}
+      views={["Weekly Plan", "All Recipes"]}
+      activeView={activeView === "plan" ? "Weekly Plan" : "All Recipes"}
+      onViewChange={(v) => setActiveView(v === "Weekly Plan" ? "plan" : "recipes")}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl transition-all"
@@ -135,30 +138,9 @@ export default function MealsPage() {
           <RiAddLine className="text-lg" />
           Add Recipe
         </button>
-      </div>
-
-      {/* View Toggle */}
-      <div className="flex gap-2">
-        <button
-          onClick={() => setActiveView("plan")}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
-            activeView === "plan" ? "text-white" : "text-[#555] bg-white border border-[#eee]"
-          }`}
-          style={activeView === "plan" ? { backgroundColor: "#ff1a1a" } : {}}
-        >
-          Weekly Plan
-        </button>
-        <button
-          onClick={() => setActiveView("recipes")}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
-            activeView === "recipes" ? "text-white" : "text-[#555] bg-white border border-[#eee]"
-          }`}
-          style={activeView === "recipes" ? { backgroundColor: "#ff1a1a" } : {}}
-        >
-          All Recipes ({recipes.length})
-        </button>
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {recipes.length > 0 ? (
         <>
           {activeView === "plan" && (
@@ -431,5 +413,6 @@ export default function MealsPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

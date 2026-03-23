@@ -3,6 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { lifestyleSubpages } from "@/config/subpages";
 import {
   RiMapPinLine,
   RiAddLine,
@@ -110,14 +112,11 @@ export default function TravelPage() {
   const completedTrips = trips.filter((t) => t.status === "completed");
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Travel Plan</h1>
-          <p className="mt-1 text-sm text-[#555]">
-            Plan trips, track itineraries, and manage your bucket list
-          </p>
-        </div>
+    <ModuleLayout
+      title="Travel Plan"
+      callout="Plan trips with itineraries, budgets, and packing lists. Keep your bucket list organized."
+      subpages={lifestyleSubpages}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white transition-colors"
@@ -126,8 +125,8 @@ export default function TravelPage() {
           <RiAddLine className="h-4 w-4" />
           Add Trip
         </button>
-      </div>
-
+      }
+    >
       {loading ? (
         <div className="flex items-center justify-center py-20">
           <RiLoader4Line className="h-6 w-6 animate-spin text-[#999]" />
@@ -298,7 +297,7 @@ export default function TravelPage() {
           </div>
         </div>
       )}
-    </div>
+    </ModuleLayout>
   );
 }
 

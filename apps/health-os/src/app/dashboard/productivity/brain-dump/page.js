@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { productivitySubpages } from "@/config/subpages";
 import {
   RiLightbulbLine, RiAddLine, RiCloseLine,
 } from "react-icons/ri";
@@ -78,18 +80,17 @@ export default function BrainDumpPage() {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Brain Dump</h1>
-          <p className="text-[#555] mt-1">Capture random thoughts, ideas, and to-dos</p>
-        </div>
+    <ModuleLayout
+      title="Brain Dump"
+      callout="Capture thoughts, ideas, and random to-dos before they slip away. Organize by category later."
+      subpages={productivitySubpages}
+      actions={
         <button onClick={() => setShowAdd(true)} className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl" style={{ backgroundColor: "#ff1a1a" }}>
           <RiAddLine className="text-lg" /> Add Entry
         </button>
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {/* Category Filter */}
       <div className="flex gap-2 flex-wrap">
         <button onClick={() => setFilterCat("all")} className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${filterCat === "all" ? "bg-[#111] text-white" : "bg-[#f5f5f5] text-[#777] hover:bg-[#eee]"}`}>
@@ -191,5 +192,6 @@ export default function BrainDumpPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

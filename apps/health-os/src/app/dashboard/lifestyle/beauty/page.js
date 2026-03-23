@@ -3,6 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { lifestyleSubpages } from "@/config/subpages";
 import {
   RiSparklingLine,
   RiAddLine,
@@ -108,14 +110,11 @@ export default function BeautyPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Beauty Routine</h1>
-          <p className="mt-1 text-sm text-[#555]">
-            Track skincare, makeup, and beauty products
-          </p>
-        </div>
+    <ModuleLayout
+      title="Beauty Routine"
+      callout="Track your skincare, makeup, and beauty products. Add expiry dates and organize by routine time (AM/PM)."
+      subpages={lifestyleSubpages}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white transition-colors"
@@ -124,8 +123,8 @@ export default function BeautyPage() {
           <RiAddLine className="h-4 w-4" />
           Add Product
         </button>
-      </div>
-
+      }
+    >
       {/* Category Filter */}
       <div className="flex flex-wrap gap-2">
         {CATEGORIES.map((cat) => (
@@ -314,6 +313,6 @@ export default function BeautyPage() {
           </div>
         </div>
       )}
-    </div>
+    </ModuleLayout>
   );
 }

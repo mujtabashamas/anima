@@ -7,6 +7,8 @@ import {
   RiEmotionHappyLine, RiAddLine, RiCloseLine, RiLoader4Line,
   RiHeartLine, RiLightbulbLine, RiStarLine,
 } from "react-icons/ri";
+import ModuleLayout from "@/components/ModuleLayout";
+import { healthSubpages } from "@/config/subpages";
 
 const MOODS = [
   { value: "great", emoji: "\u{1F929}", label: "Great", color: "#10b981", bg: "#ecfdf5" },
@@ -127,13 +129,11 @@ export default function MoodPage() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Mood Tracker</h1>
-          <p className="text-[#555] mt-1">Track your mood and daily reflections</p>
-        </div>
+    <ModuleLayout
+      title="Mood Tracker"
+      callout="Track your daily mood and reflections. Use the journal for affirmations, gratitude, and highlights."
+      subpages={healthSubpages}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl transition-all"
@@ -142,8 +142,9 @@ export default function MoodPage() {
           <RiAddLine className="text-lg" />
           Add Entry
         </button>
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {/* Today's Mood */}
       <div className="bg-white border border-[#eee] rounded-2xl p-6 hover:shadow-md transition-all">
         <h2 className="text-lg font-bold text-[#111] mb-1">How are you feeling today?</h2>
@@ -426,5 +427,6 @@ export default function MoodPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

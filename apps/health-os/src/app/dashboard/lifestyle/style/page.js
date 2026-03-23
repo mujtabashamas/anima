@@ -3,6 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { lifestyleSubpages } from "@/config/subpages";
 import {
   RiTShirtLine,
   RiAddLine,
@@ -147,14 +149,11 @@ export default function StylePage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Style & Outfits</h1>
-          <p className="mt-1 text-sm text-[#555]">
-            Manage your wardrobe and plan weekly outfits
-          </p>
-        </div>
+    <ModuleLayout
+      title="Style & Outfits"
+      callout="Manage your wardrobe and plan weekly outfits. Assign clothing items to days of the week."
+      subpages={lifestyleSubpages}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white transition-colors"
@@ -163,8 +162,8 @@ export default function StylePage() {
           <RiAddLine className="h-4 w-4" />
           Add Item
         </button>
-      </div>
-
+      }
+    >
       {/* View Toggle */}
       <div className="flex gap-1 bg-[#f5f5f5] rounded-xl p-1">
         {["wardrobe", "outfits"].map((v) => (
@@ -408,6 +407,6 @@ export default function StylePage() {
           </div>
         </div>
       )}
-    </div>
+    </ModuleLayout>
   );
 }

@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { lifestyleSubpages } from "@/config/subpages";
 import {
   RiSparklingLine,
   RiShoppingCartLine,
@@ -110,12 +112,11 @@ export default function LifestylePage() {
   ];
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-[#111]">Home & Lifestyle</h1>
-        <p className="mt-1 text-sm text-[#555]">Your lifestyle snapshot</p>
-      </div>
-
+    <ModuleLayout
+      title="Home & Lifestyle"
+      callout="Manage your home routines, shopping, wardrobe, travel plans, and entertainment all in one place."
+      subpages={lifestyleSubpages}
+    >
       {loading ? (
         <div className="flex items-center justify-center py-20">
           <RiLoader4Line className="h-6 w-6 animate-spin text-[#999]" />
@@ -169,6 +170,6 @@ export default function LifestylePage() {
           </div>
         </>
       )}
-    </div>
+    </ModuleLayout>
   );
 }

@@ -9,6 +9,8 @@ import {
   RiAddLine, RiExchangeDollarLine, RiBankLine, RiCalendarCheckLine,
   RiWalletLine, RiFileListLine, RiShoppingCartLine, RiArrowRightLine,
 } from "react-icons/ri";
+import ModuleLayout from "@/components/ModuleLayout";
+import { financeSubpages } from "@/config/subpages";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -27,7 +29,7 @@ export default function FinancePage() {
   const [subscriptions, setSubscriptions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [year, setYear] = useState(new Date().getFullYear());
-  const [view, setView] = useState("year");
+  const [view, setView] = useState("Yearly");
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
   const [showAdd, setShowAdd] = useState(false);
   const [addForm, setAddForm] = useState({ name: "", amount: "", type: "expense", date: new Date().toISOString().split("T")[0] });
@@ -85,17 +87,20 @@ export default function FinancePage() {
     setSaving(false);
   };
 
+  const isYearView = view === "Yearly";
+
   if (loading) return <div className="flex items-center justify-center h-64"><div className="w-8 h-8 border-2 border-[#ff1a1a] border-t-transparent rounded-full animate-spin" /></div>;
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Finance</h1>
-          <p className="text-[#555] mt-1">Track income, expenses, savings, and net worth</p>
-        </div>
-        <div className="flex items-center gap-3">
+    <ModuleLayout
+      title="Finance Overview"
+      callout="Track income, expenses, and savings. The overview auto-calculates from your transaction entries. Use the year picker and view toggles to explore your financial data."
+      subpages={financeSubpages}
+      views={["Yearly", "Monthly"]}
+      activeView={view}
+      onViewChange={setView}
+      actions={
+        <>
           <div className="flex items-center gap-1 bg-white border border-[#eee] rounded-xl px-1 py-1">
             <button onClick={() => setYear(y => y - 1)} className="p-1.5 rounded-lg hover:bg-[#f5f5f5] transition"><RiArrowLeftSLine className="text-lg text-[#555]" /></button>
             <span className="text-sm font-bold text-[#111] min-w-[50px] text-center">{year}</span>
@@ -104,15 +109,15 @@ export default function FinancePage() {
           <button onClick={() => setShowAdd(true)} className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl" style={{ backgroundColor: "#ff1a1a" }}>
             <RiAddLine className="text-lg" /> Add Transaction
           </button>
-        </div>
-      </div>
-
+        </>
+      }
+    >
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {[
-          { icon: <RiArrowUpLine className="text-green-600" />, bg: "bg-green-50", label: `${view === "year" ? "Year" : MONTHS_FULL[selectedMonth]} Income`, value: fmt(view === "year" ? yearTotal.income : monthData.income), color: "text-[#111]" },
-          { icon: <RiArrowDownLine className="text-red-500" />, bg: "bg-red-50", label: `${view === "year" ? "Year" : MONTHS_FULL[selectedMonth]} Expenses`, value: fmt(view === "year" ? yearTotal.expense : monthData.expense), color: "text-[#111]" },
-          { icon: <RiWalletLine className="text-blue-600" />, bg: "bg-blue-50", label: "Net", value: fmt(view === "year" ? yearTotal.net : monthData.net), color: (view === "year" ? yearTotal.net : monthData.net) >= 0 ? "text-green-600" : "text-red-500" },
+          { icon: <RiArrowUpLine className="text-green-600" />, bg: "bg-green-50", label: `${isYearView ? "Year" : MONTHS_FULL[selectedMonth]} Income`, value: fmt(isYearView ? yearTotal.income : monthData.income), color: "text-[#111]" },
+          { icon: <RiArrowDownLine className="text-red-500" />, bg: "bg-red-50", label: `${isYearView ? "Year" : MONTHS_FULL[selectedMonth]} Expenses`, value: fmt(isYearView ? yearTotal.expense : monthData.expense), color: "text-[#111]" },
+          { icon: <RiWalletLine className="text-blue-600" />, bg: "bg-blue-50", label: "Net", value: fmt(isYearView ? yearTotal.net : monthData.net), color: (isYearView ? yearTotal.net : monthData.net) >= 0 ? "text-green-600" : "text-red-500" },
           { icon: <RiBankLine className="text-purple-600" />, bg: "bg-purple-50", label: "Net Worth", value: fmt(totalAssets - totalLiabilities), color: "text-[#111]", sub: `Assets ${fmt(totalAssets)}` },
           { icon: <RiFileListLine className="text-amber-600" />, bg: "bg-amber-50", label: "Subscriptions", value: `${fmt(monthlySubs)}/mo`, color: "text-[#111]", sub: `${subscriptions.filter(s => s.status === "active").length} active` },
         ].map((c, i) => (
@@ -127,22 +132,16 @@ export default function FinancePage() {
         ))}
       </div>
 
-      {/* View Toggle */}
-      <div className="flex items-center gap-2">
-        <div className="flex gap-1 p-1 rounded-xl bg-[#f5f5f5]">
-          <button onClick={() => setView("year")} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${view === "year" ? "bg-white shadow-sm text-[#111]" : "text-[#777]"}`}>Yearly</button>
-          <button onClick={() => setView("month")} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${view === "month" ? "bg-white shadow-sm text-[#111]" : "text-[#777]"}`}>Monthly</button>
+      {/* Month selector for Monthly view */}
+      {!isYearView && (
+        <div className="flex items-center gap-1 mt-4">
+          <button onClick={() => setSelectedMonth(m => Math.max(0, m - 1))} className="p-1 rounded hover:bg-[#f5f5f5]"><RiArrowLeftSLine /></button>
+          <span className="text-sm font-semibold text-[#111] min-w-[90px] text-center">{MONTHS_FULL[selectedMonth]}</span>
+          <button onClick={() => setSelectedMonth(m => Math.min(11, m + 1))} className="p-1 rounded hover:bg-[#f5f5f5]"><RiArrowRightSLine /></button>
         </div>
-        {view === "month" && (
-          <div className="flex items-center gap-1 ml-2">
-            <button onClick={() => setSelectedMonth(m => Math.max(0, m - 1))} className="p-1 rounded hover:bg-[#f5f5f5]"><RiArrowLeftSLine /></button>
-            <span className="text-sm font-semibold text-[#111] min-w-[90px] text-center">{MONTHS_FULL[selectedMonth]}</span>
-            <button onClick={() => setSelectedMonth(m => Math.min(11, m + 1))} className="p-1 rounded hover:bg-[#f5f5f5]"><RiArrowRightSLine /></button>
-          </div>
-        )}
-      </div>
+      )}
 
-      {view === "year" ? (
+      {isYearView ? (
         <>
           {/* Bar Chart */}
           <div className="bg-white border border-[#eee] rounded-2xl p-6">
@@ -153,7 +152,7 @@ export default function FinancePage() {
                 const expH = maxVal > 0 ? (m.expense / maxVal) * 100 : 0;
                 const isCurrent = year === currentYear && i === currentMonth;
                 return (
-                  <button key={m.month} onClick={() => { setSelectedMonth(i); setView("month"); }}
+                  <button key={m.month} onClick={() => { setSelectedMonth(i); setView("Monthly"); }}
                     className={`flex-1 flex flex-col items-center gap-1 group cursor-pointer rounded-lg p-1 transition ${isCurrent ? "bg-[#f5f5f5]" : "hover:bg-[#fafafa]"}`}>
                     <div className="flex gap-[2px] items-end h-40 w-full">
                       <div className="flex-1 bg-green-400 rounded-t-sm transition-all group-hover:bg-green-500 min-h-[2px]" style={{ height: `${Math.max(incH, 1)}%` }} title={`Income: ${fmtFull(m.income)}`} />
@@ -185,7 +184,7 @@ export default function FinancePage() {
                   const isCurrent = year === currentYear && i === currentMonth;
                   const isFuture = year === currentYear && i > currentMonth;
                   return (
-                    <tr key={m.month} onClick={() => { setSelectedMonth(i); setView("month"); }}
+                    <tr key={m.month} onClick={() => { setSelectedMonth(i); setView("Monthly"); }}
                       className={`border-b border-[#f5f5f5] cursor-pointer transition ${isCurrent ? "bg-[#f5f5f5]" : isFuture ? "opacity-40" : "hover:bg-[#fafafa]"}`}>
                       <td className="px-6 py-3.5 font-medium text-[#111]">{MONTHS_FULL[i]}{isCurrent && <span className="ml-2 text-xs text-[#999]">(current)</span>}</td>
                       <td className="px-6 py-3.5 text-right font-medium text-green-600">{m.income > 0 ? `+${fmtFull(m.income)}` : "—"}</td>
@@ -285,6 +284,6 @@ export default function FinancePage() {
           </div>
         </div>
       )}
-    </div>
+    </ModuleLayout>
   );
 }

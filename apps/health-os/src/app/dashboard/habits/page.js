@@ -7,6 +7,8 @@ import {
   RiCheckDoubleLine, RiAddLine, RiCheckLine,
   RiCloseLine, RiLoader4Line,
 } from "react-icons/ri";
+import ModuleLayout from "@/components/ModuleLayout";
+import { healthSubpages } from "@/config/subpages";
 
 const DAYS_OF_WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -124,13 +126,11 @@ export default function HabitsPage() {
   const activeHabits = habits.filter(h => h.isActive !== false);
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Habit Tracker</h1>
-          <p className="text-[#555] mt-1">Build consistency with daily habits</p>
-        </div>
+    <ModuleLayout
+      title="Habit Tracker"
+      callout="Log each habit to visualize your consistency. Customize habits and track daily completion."
+      subpages={healthSubpages}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl transition-all"
@@ -139,8 +139,9 @@ export default function HabitsPage() {
           <RiAddLine className="text-lg" />
           Add Habit
         </button>
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {activeHabits.length > 0 ? (
         <>
           {/* Today's Progress */}
@@ -311,5 +312,6 @@ export default function HabitsPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

@@ -7,6 +7,8 @@ import {
   RiMoonLine, RiAddLine, RiTimeLine, RiZzzLine,
   RiSunLine, RiStarLine, RiCloseLine, RiLoader4Line,
 } from "react-icons/ri";
+import ModuleLayout from "@/components/ModuleLayout";
+import { healthSubpages } from "@/config/subpages";
 
 const QUALITY_LABELS = ["", "Awful", "Poor", "Fair", "Good", "Great"];
 const QUALITY_COLORS = ["", "#ef4444", "#f97316", "#eab308", "#22c55e", "#10b981"];
@@ -150,13 +152,11 @@ export default function SleepPage() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Sleep Tracker</h1>
-          <p className="text-[#555] mt-1">Track your sleep patterns and quality</p>
-        </div>
+    <ModuleLayout
+      title="Sleep Tracker"
+      callout="Track your sleep patterns and quality. Log bedtime, wake time, and rate your sleep to identify trends."
+      subpages={healthSubpages}
+      actions={
         <button
           onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl transition-all"
@@ -165,8 +165,9 @@ export default function SleepPage() {
           <RiAddLine className="text-lg" />
           Log Sleep
         </button>
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {/* KPI Cards */}
       {kpis && (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -397,5 +398,6 @@ export default function SleepPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

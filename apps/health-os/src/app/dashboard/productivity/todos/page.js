@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { productivitySubpages } from "@/config/subpages";
 import {
   RiCheckboxLine, RiAddLine, RiCloseLine, RiTimeLine,
   RiCheckboxCircleLine,
@@ -97,32 +99,20 @@ export default function TodosPage() {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">To-Do List</h1>
-          <p className="text-[#555] mt-1">Track tasks, deadlines, and priorities</p>
-        </div>
+    <ModuleLayout
+      title="To-Do List"
+      callout="Manage your tasks and deadlines. Click the checkbox to complete a task. Use filters to focus on what matters."
+      subpages={productivitySubpages}
+      views={FILTERS}
+      activeView={filter}
+      onViewChange={setFilter}
+      actions={
         <button onClick={() => setShowAdd(true)} className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl" style={{ backgroundColor: "#ff1a1a" }}>
           <RiAddLine className="text-lg" /> Add Task
         </button>
-      </div>
-
-      {/* Filter Tabs */}
-      <div className="flex gap-1 p-1 rounded-xl bg-[#f5f5f5] w-fit">
-        {FILTERS.map((f) => (
-          <button key={f} onClick={() => setFilter(f)} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${filter === f ? "bg-white shadow-sm text-[#111]" : "text-[#777]"}`}>
-            {f}
-            {f === "Overdue" && todos.filter(t => !t.completed && t.dueBy && t.dueBy < today).length > 0 && (
-              <span className="ml-1.5 text-[10px] bg-red-500 text-white px-1.5 py-0.5 rounded-full">
-                {todos.filter(t => !t.completed && t.dueBy && t.dueBy < today).length}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {/* Task List */}
       <div className="bg-white border border-[#eee] rounded-2xl p-6">
         {filtered.length === 0 ? (
@@ -249,5 +239,6 @@ export default function TodosPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

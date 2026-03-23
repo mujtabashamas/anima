@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuthStore } from "@/store/auth";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { productivitySubpages } from "@/config/subpages";
 import {
   RiFlagLine, RiAddLine, RiCloseLine, RiTimeLine,
   RiTrophyLine, RiCheckboxCircleLine,
@@ -98,18 +100,17 @@ export default function GoalsPage() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Goals</h1>
-          <p className="text-[#555] mt-1">Set goals across life areas and track progress</p>
-        </div>
+    <ModuleLayout
+      title="Goals"
+      callout="Set goals across life areas and track your progress. Break goals into action plans for better execution."
+      subpages={productivitySubpages}
+      actions={
         <button onClick={() => setShowAdd(true)} className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl" style={{ backgroundColor: "#ff1a1a" }}>
           <RiAddLine className="text-lg" /> Add Goal
         </button>
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
@@ -217,5 +218,6 @@ export default function GoalsPage() {
         </div>
       )}
     </div>
+    </ModuleLayout>
   );
 }

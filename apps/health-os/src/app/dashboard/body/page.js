@@ -8,6 +8,8 @@ import {
   RiArrowDownLine, RiTimeLine, RiSaveLine,
 } from "react-icons/ri";
 import axios from "axios";
+import ModuleLayout from "@/components/ModuleLayout";
+import { healthSubpages } from "@/config/subpages";
 
 const FIELDS = [
   { key: "weightKg", label: "Weight", unit: "kg", icon: RiScalesLine, required: true },
@@ -116,13 +118,11 @@ export default function BodyScanPage() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-[#111]">Body Scan</h1>
-          <p className="text-[#555] mt-1">Track your body composition over time</p>
-        </div>
+    <ModuleLayout
+      title="Body Scan"
+      callout="Track your body composition over time. Log smart scale readings to monitor weight, body fat, muscle mass, and other key metrics."
+      subpages={healthSubpages}
+      actions={
         <button
           onClick={() => setShowForm(!showForm)}
           className="inline-flex items-center gap-2 text-sm font-semibold text-white px-5 py-2.5 rounded-xl transition-all"
@@ -131,8 +131,9 @@ export default function BodyScanPage() {
           <RiAddLine className="text-lg" />
           New Scan
         </button>
-      </div>
-
+      }
+    >
+    <div className="space-y-6">
       {/* Input Form */}
       {showForm && (
         <div className="bg-white border border-[#eee] rounded-2xl p-6" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
@@ -314,5 +315,6 @@ export default function BodyScanPage() {
         </div>
       ) : null}
     </div>
+    </ModuleLayout>
   );
 }
